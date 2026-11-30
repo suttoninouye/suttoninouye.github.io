@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sutton Inouye</title>
+<meta name="description" content="Sutton Inouye — psychology major and consumer marketer at CU Boulder. Creator outreach, social campaigns, and research on why people pay attention.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f4ef;
+    --surface:#fffdf9;
+    --ink:#1c1a17;
+    --muted:#6a645c;
+    --faint:#938c82;
+    --line:#e4ddd2;
+    --accent:#5b4bda;
+    --accent-soft:#ece9fb;
+    --radius:18px;
+    --maxw:1060px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.01em}
+  a{color:inherit}
+  .accent{color:var(--accent)}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.82);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .name{font-family:"Fraunces",serif;font-size:19px;font-weight:600}
+  nav .links{display:flex;gap:26px;font-size:14.5px;color:var(--muted)}
+  nav .links a{text-decoration:none;transition:color .15s}
+  nav .links a:hover{color:var(--accent)}
+  @media(max-width:620px){nav .links{display:none}}
+
+  /* Hero */
+  header{padding:88px 0 64px}
+  .eyebrow{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:26px}
+  header h1{font-size:clamp(44px,7vw,78px);margin-bottom:28px}
+  header h1 .accent{font-style:italic}
+  .lede{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:640px;margin-bottom:36px}
+  .contact-row{display:flex;flex-wrap:wrap;gap:12px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14.5px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s;cursor:pointer}
+  .pill:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .pill .k{color:var(--faint);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+  /* Section heading */
+  .section{padding:54px 0}
+  .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:38px}
+  .section-head h2{font-size:clamp(26px,4vw,34px)}
+  .section-head .num{font-family:"Inter",sans-serif;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.1em}
+
+  /* Work card */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:34px;margin-bottom:26px}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:6px}
+  .card h3{font-size:24px}
+  .role{color:var(--muted);font-size:15px;margin-top:6px}
+  .date{color:var(--faint);font-size:13.5px;white-space:nowrap;font-weight:500}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;margin:26px 0;padding:24px;background:var(--accent-soft);border-radius:12px}
+  .stat .big{font-family:"Fraunces",serif;font-size:34px;font-weight:600;color:var(--accent);line-height:1}
+  .stat .lab{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.35}
+
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+  @media(max-width:720px){.cols{grid-template-columns:1fr;gap:18px}}
+  .col .h{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+  .col p{font-size:15px;color:var(--muted)}
+
+  .raise{display:inline-flex;align-items:baseline;gap:10px;margin-top:22px;font-family:"Fraunces",serif;font-size:19px}
+  .raise .from{color:var(--faint);text-decoration:line-through}
+  .raise .arrow{color:var(--faint)}
+  .raise .to{color:var(--accent);font-weight:600;font-size:26px}
+
+  /* Two-up research/writing */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:820px){.duo{grid-template-columns:1fr}}
+  .duo .card{margin-bottom:0;height:100%}
+  .meta-list{list-style:none;margin-top:20px;border-top:1px solid var(--line)}
+  .meta-list li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .meta-list .mk{flex:0 0 86px;color:var(--faint);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding-top:2px}
+  .meta-list .mv{color:var(--muted)}
+  .figure{margin-top:22px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .figure img{display:block;width:100%;height:auto}
+  .figure .cap{font-size:13px;color:var(--faint);padding:12px 16px;background:var(--surface)}
+
+  /* Toolkit */
+  .kit{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  @media(max-width:720px){.kit{grid-template-columns:1fr}}
+  .kit-group .h{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px;color:var(--ink)}
+
+  /* Contact */
+  .cta{background:var(--ink);color:var(--surface);border-radius:24px;padding:56px 44px;margin:30px 0 70px;text-align:center}
+  .cta h2{font-size:clamp(30px,5vw,46px);color:var(--surface);margin-bottom:18px}
+  .cta p{color:#c9c2b7;max-width:540px;margin:0 auto 32px;font-size:17px}
+  .cta .contact-row{justify-content:center}
+  .cta .pill{background:transparent;border-color:#403c36;color:var(--surface)}
+  .cta .pill:hover{border-color:#8f84ec}
+  .cta .pill .k{color:#8f84ec}
+
+  footer{padding:30px 0 50px;color:var(--faint);font-size:13.5px;text-align:center;border-top:1px solid var(--line)}
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--surface);padding:11px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="name">Sutton Inouye</span>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#research">Research &amp; Writing</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Psychology · Business · CU Boulder ’27</div>
+    <h1>I study why people<br><span class="accent">pay attention.</span></h1>
+    <p class="lede">I’m a psychology major with a business minor heading into consumer marketing. I’ve run creator outreach, managed 15 Instagram accounts for national fundraising campaigns, and tripled a philanthropy event’s results. I use what I learn about persuasion and attitudes to decide what a message should say and who it’s for.</p>
+    <div class="contact-row">
+      <span class="pill copy" data-copy="suttoninouye@gmail.com"><span class="k">Email</span> suttoninouye@gmail.com</span>
+      <a class="pill" href="https://www.linkedin.com/in/sutton-inouye" target="_blank" rel="noopener"><span class="k">LinkedIn</span> sutton-inouye</a>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head"><span class="num">01</span><h2>Selected work</h2></div>
+
+    <!-- Creator outreach -->
+    <article class="card">
+      <div class="card-top">
+        <div>
+          <h3>Creator outreach program</h3>
+          <div class="role">Lead Marketing Intern &amp; Operations Assistant — TikTok creators Dylan Gold (348K+) &amp; Ross Muchnick (174K+)</div>
+        </div>
+        <div class="date">May – Aug 2026</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="big">6,900+</div><div class="lab">emails &amp; DMs sent over three months</div></div>
+        <div class="stat"><div class="big">144</div><div class="lab">positive replies from brands, artists &amp; festivals</div></div>
+        <div class="stat"><div class="big">16</div><div class="lab">partnership calls booked</div></div>
+        <div class="stat"><div class="big">19</div><div class="lab">interns managed across two teams</div></div>
+      </div>
+      <div class="cols">
+        <div class="col"><div class="h">The challenge</div><p>Two creators needed brand and festival partnerships, and a large intern team needed structure to reach targets at scale.</p></div>
+        <div class="col"><div class="h">What I did</div><p>Gave each intern one brand category and four channels — Instagram, TikTok, LinkedIn, email — with weekly proof-of-completion. Built a leaderboard with weighted points, monthly rankings, and rewards.</p></div>
+        <div class="col"><div class="h">Psych behind it</div><p>Clear individual ownership and visible, friendly competition gave every intern a goal they could track and a reason to keep going.</p></div>
+      </div>
+    </article>
+
+    <!-- Colossal fundraising -->
+    <article class="card">
+      <div class="card-top">
+        <div>
+          <h3>Celebrity-hosted fundraising competitions</h3>
+          <div class="role">Social Media Marketing Intern — Colossal Management LLC</div>
+        </div>
+        <div class="date">May – Sep 2025</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="big">15</div><div class="lab">Instagram accounts managed &amp; posted for</div></div>
+        <div class="stat"><div class="big">15–20</div><div class="lab">Reels &amp; posts created each week</div></div>
+        <div class="stat"><div class="big">30K</div><div class="lab">new followers, combined across accounts</div></div>
+      </div>
+      <div class="cols">
+        <div class="col"><div class="h">The challenge</div><p>Each competition — America’s Favorite Couple with Jeff &amp; Emilie Goldblum, Baby of the Year with Jessica Alba, America’s Favorite Teacher with Bill Nye — had its own audience.</p></div>
+        <div class="col"><div class="h">What I did</div><p>Built posting schedules for all 15 accounts and created Reels and posts in Canva, CapCut, Premiere Pro, and Meta Business Suite.</p></div>
+        <div class="col"><div class="h">Psych behind it</div><p>Parents, couples, and teachers respond to different things, so I tailored the content and messaging to each competition’s audience.</p></div>
+      </div>
+    </article>
+
+    <!-- Layups for Literacy -->
+    <article class="card">
+      <div class="card-top">
+        <div>
+          <h3>Layups for Literacy</h3>
+          <div class="role">Director of Philanthropy &amp; Service, Pi Beta Phi (Colorado Alpha) — elected as one of two first-year members of the executive board</div>
+        </div>
+        <div class="date">Jan 2024 – Jan 2025</div>
+      </div>
+      <div class="cols">
+        <div class="col"><div class="h">The challenge</div><p>The chapter’s philanthropy event had raised about $3,000. We wanted a format that would draw more of Greek life.</p></div>
+        <div class="col"><div class="h">What I did</div><p>Co-created a new basketball tournament, recruited 10 fraternities, and promoted it on Instagram, TikTok, and email to alumni, students, and Boulder neighbors. Added a book drive for Read&nbsp;&gt;&nbsp;Lead&nbsp;&gt;&nbsp;Achieve.</p></div>
+        <div class="col"><div class="h">Psych behind it</div><p>Competition between fraternities gave people a reason to show up and bring friends, and a new format stood out from the usual events.</p></div>
+      </div>
+      <div class="raise">
+        <span class="from">~$3K</span>
+        <span class="arrow">→</span>
+        <span class="to">$12K+</span>
+        <span style="color:var(--faint);font-size:14px;align-self:center">tournament ~$10K + book drive $2K</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="research">
+  <div class="wrap">
+    <div class="section-head"><span class="num">02</span><h2>Research &amp; writing</h2></div>
+    <div class="duo">
+      <article class="card">
+        <h3>Measuring attitudes</h3>
+        <p style="color:var(--muted);margin-top:14px">For Research Methods in Psychology (PSYC 3111), I wrote an APA paper testing whether gender predicts attitudes toward exercise. Past studies disagreed, so I compared groups in a large student survey.</p>
+        <p style="color:var(--muted);margin-top:14px">The data didn’t support my hypothesis: women and men didn’t differ, though both scored higher than non-binary and self-describing students. I explained why the results differed from past research and how a broader sample and different measures could improve the study.</p>
+        <p style="color:var(--ink);margin-top:14px;font-style:italic">It taught me to let the data change my conclusion — which is what good audience research should do.</p>
+        <ul class="meta-list">
+          <li><span class="mk">Sample</span><span class="mv">2,782 CU Boulder undergraduates</span></li>
+          <li><span class="mk">Method</span><span class="mv">Online Qualtrics survey, 7-item attitude scale</span></li>
+          <li><span class="mk">Analysis</span><span class="mv">One-way ANOVA across five gender groups</span></li>
+          <li><span class="mk">Format</span><span class="mv">APA research paper</span></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Persuasion in the age of AI</h3>
+        <p style="color:var(--muted);margin-top:14px">I designed this graphic from Canva’s 2026 <em>State of Marketing &amp; AI</em> report and connected it to the central and peripheral routes to persuasion from my social psychology class.</p>
+        <p style="color:var(--muted);margin-top:14px">When we’re scrolling, we mostly go off quick cues — like whether something feels credible or trustworthy. That explains why 65% of consumers say AI-generated ads are painfully obvious.</p>
+        <div class="figure">
+          <img src="assets/persuasion-ai.png" alt="Infographic titled 'Everyone has AI now. People still notice the human part' summarizing the 2026 State of Marketing and AI report.">
+          <div class="cap">Designed in Canva · Source: Canva, <em>The State of Marketing and AI 2026</em></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="toolkit">
+  <div class="wrap">
+    <div class="section-head"><span class="num">03</span><h2>Toolkit</h2></div>
+    <div class="kit">
+      <div class="kit-group">
+        <div class="h">Marketing</div>
+        <div class="tags">
+          <span class="tag">Social media &amp; community</span>
+          <span class="tag">Content creation</span>
+          <span class="tag">Influencer &amp; brand partnerships</span>
+          <span class="tag">Campaign outreach</span>
+          <span class="tag">Event promotion</span>
+          <span class="tag">Fundraising</span>
+        </div>
+      </div>
+      <div class="kit-group">
+        <div class="h">Tools</div>
+        <div class="tags">
+          <span class="tag">Canva</span><span class="tag">Photoshop</span><span class="tag">Illustrator</span>
+          <span class="tag">Premiere Pro</span><span class="tag">CapCut</span><span class="tag">Meta Business Suite</span>
+          <span class="tag">Google Analytics (GA4)</span><span class="tag">Google Sheets</span><span class="tag">Excel</span>
+          <span class="tag">Claude</span><span class="tag">ChatGPT</span>
+        </div>
+      </div>
+      <div class="kit-group">
+        <div class="h">Research</div>
+        <div class="tags">
+          <span class="tag">R (RStudio)</span><span class="tag">Qualtrics</span>
+          <span class="tag">Consumer behavior</span><span class="tag">Research methods</span><span class="tag">Data analysis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Let’s talk</h2>
+      <p>I’m looking for entry-level consumer marketing roles in Southern California, starting after I graduate in May 2027.</p>
+      <div class="contact-row">
+        <span class="pill copy" data-copy="suttoninouye@gmail.com"><span class="k">Email</span> suttoninouye@gmail.com</span>
+        <span class="pill copy" data-copy="415-444-6255"><span class="k">Phone</span> 415-444-6255</span>
+        <a class="pill" href="https://www.linkedin.com/in/sutton-inouye" target="_blank" rel="noopener"><span class="k">LinkedIn</span> sutton-inouye</a>
+      </div>
+      <p style="font-size:13px;color:#8d867b;margin-top:22px">Click the email or phone to copy it.</p>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Sutton Inouye</footer>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var toast = document.getElementById('toast');
+  function flash(msg){ toast.textContent = msg; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');}, 1600); }
+  document.querySelectorAll('.copy').forEach(function(el){
+    el.addEventListener('click', function(){
+      var v = el.getAttribute('data-copy');
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(v).then(function(){ flash('Copied ' + v); }).catch(function(){ flash(v); });
+      } else { flash(v); }
+    });
+  });
+</script>
+</body>
+</html>
