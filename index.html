@@ -150,8 +150,11 @@
   .ig-links a:hover{border-color:var(--gold)}
 
   /* Research duo */
-  .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
-  @media(max-width:860px){.duo{grid-template-columns:1fr}}
+  .duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
+  @media(max-width:1100px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:760px){.duo{grid-template-columns:1fr}}
+  .duo h3{font-size:clamp(30px,3.2vw,38px)}
+  .kicker{font-family:var(--caps);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gold);margin-bottom:12px}
   .duo .proj{margin-bottom:0;background:var(--bg)}
   .duo p{color:var(--muted);margin-top:14px;font-size:15.5px}
   .duo p.key{color:var(--ink);font-weight:500}
@@ -369,9 +372,10 @@
 <section class="section alt" id="research">
   <div class="wrap">
     <h2 class="h2"><span class="s">Research</span><span class="c">&amp; Writing</span></h2>
-    <p class="intro">Where the marketing instincts come from — testing, measuring, and writing about why people respond.</p>
+    <p class="intro">Where the marketing instincts come from — testing, designing studies, and writing about why people respond.</p>
     <div class="duo">
       <article class="proj">
+        <div class="kicker">Completed study · APA Paper 1</div>
         <h3>Measuring attitudes</h3>
         <p>For Research Methods in Psychology (PSYC 3111), I wrote an APA paper testing whether gender predicts attitudes toward exercise. Past studies disagreed, so I compared groups in a large student survey.</p>
         <p>The data didn’t support my hypothesis: women and men didn’t differ, though both scored higher than non-binary and self-describing students. I explained why the results differed from past research and how a broader sample and different measures could improve the study.</p>
@@ -384,6 +388,20 @@
         </ul>
       </article>
       <article class="proj">
+        <div class="kicker">Proposed study · APA Paper 2</div>
+        <h3>Does pressure before bed hurt sleep?</h3>
+        <p>Surveys show that stressed students sleep worse, but they can’t show that stress is the cause. So I designed an experiment to test it: students are randomly assigned to a high-pressure or low-pressure mental math task in the evening, then rate their sleep the next morning.</p>
+        <p>The high-pressure version adds a time limit, a passing standard, and an evaluator who interrupts every mistake. I predicted that those students would report lower sleep satisfaction.</p>
+        <p class="key">Going from “these go together” to “this causes that” is the same thinking behind a good A/B test.</p>
+        <ul class="meta-list">
+          <li><span class="mk">Sample</span><span class="mv">~150 CU Boulder undergraduates (power analysis: 64 per group)</span></li>
+          <li><span class="mk">Design</span><span class="mv">True experiment, random assignment, manipulation check</span></li>
+          <li><span class="mk">Measure</span><span class="mv">National Sleep Foundation Sleep Satisfaction Tool</span></li>
+          <li><span class="mk">Analysis</span><span class="mv">Independent-samples t-test</span></li>
+        </ul>
+      </article>
+      <article class="proj">
+        <div class="kicker">Writing · Infographic</div>
         <h3>Persuasion in the age of AI</h3>
         <p>I designed this graphic from Canva’s 2026 <em>State of Marketing &amp; AI</em> report and connected it to the central and peripheral routes to persuasion from my social psychology class.</p>
         <p>When we’re scrolling, we mostly go off quick cues — like whether something feels credible or trustworthy. That explains why 65% of consumers say AI-generated ads are painfully obvious.</p>
